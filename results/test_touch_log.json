@@ -106,5 +106,143 @@
     "experiment": "study2_diagnosis",
     "purpose": "post-hoc decomposition of Study 2 costs and calibration by amount",
     "git": "no-commit"
+  },
+  {
+    "time_utc": "2026-10-09T00:27:13+00:00",
+    "experiment": "study3:scores:lr",
+    "purpose": "Study 3 test-era computation from frozen configs",
+    "git": "db57b92"
+  },
+  {
+    "time_utc": "2026-10-09T00:27:25+00:00",
+    "experiment": "study3:scores:rf",
+    "purpose": "Study 3 test-era computation from frozen configs",
+    "git": "db57b92"
+  },
+  {
+    "time_utc": "2026-10-09T00:45:26+00:00",
+    "experiment": "study3:scores:xgb",
+    "purpose": "Study 3 test-era computation from frozen configs",
+    "git": "db57b92"
+  },
+  {
+    "time_utc": "2026-10-09T00:48:21+00:00",
+    "experiment": "study3:scores:mlp",
+    "purpose": "Study 3 test-era computation from frozen configs",
+    "git": "db57b92"
+  },
+  {
+    "time_utc": "2026-10-09T00:50:04+00:00",
+    "experiment": "study3:scores:mcd",
+    "purpose": "Study 3 test-era computation from frozen configs",
+    "git": "db57b92"
+  },
+  {
+    "time_utc": "2026-10-09T00:51:58+00:00",
+    "experiment": "study3:scores:evidential",
+    "purpose": "Study 3 test-era computation from frozen configs",
+    "git": "db57b92"
+  },
+  {
+    "time_utc": "2026-10-09T00:57:23+00:00",
+    "experiment": "study3:scores:energy",
+    "purpose": "Study 3 test-era computation from frozen configs",
+    "git": "db57b92"
+  },
+  {
+    "time_utc": "2026-10-09T00:58:37+00:00",
+    "experiment": "study3:scores:l2d",
+    "purpose": "Study 3 test-era computation from frozen configs",
+    "git": "db57b92"
+  },
+  {
+    "time_utc": "2026-10-09T01:00:13+00:00",
+    "experiment": "study3:scores:novelty",
+    "purpose": "Study 3 test-era computation from frozen configs",
+    "git": "db57b92"
+  },
+  {
+    "time_utc": "2026-10-09T01:00:32+00:00",
+    "experiment": "study3:policies",
+    "purpose": "Study 3 test-era computation from frozen configs",
+    "git": "db57b92"
+  },
+  {
+    "time_utc": "2026-10-09T01:03:07+00:00",
+    "experiment": "study3:analyze",
+    "purpose": "Study 3 test-era computation from frozen configs",
+    "git": "db57b92"
+  },
+  {
+    "time_utc": "2026-10-09T01:04:18+00:00",
+    "experiment": "post_review_uq:score:elliptic",
+    "purpose": "post-review exploratory: extra uncertainty models on an already-analysed test era",
+    "git": "db57b92"
+  },
+  {
+    "time_utc": "2026-10-09T01:06:28+00:00",
+    "experiment": "scorer_strength",
+    "purpose": "post-review exploratory: score-quality sweep on cached Study 1 / Study 2 test scores",
+    "git": "db57b92"
+  },
+  {
+    "time_utc": "2026-10-09T01:10:42+00:00",
+    "experiment": "amount_calibration",
+    "purpose": "post-review exploratory: amount-weighted calibration gap on Study 2 / Study 3 test scores",
+    "git": "db57b92"
+  },
+  {
+    "time_utc": "2026-10-09T01:13:36+00:00",
+    "experiment": "post_review_uq:score:bitcoinheist",
+    "purpose": "post-review exploratory: extra uncertainty models on an already-analysed test era",
+    "git": "db57b92"
+  },
+  {
+    "time_utc": "2026-10-09T01:15:12+00:00",
+    "experiment": "post_review_uq:analyze",
+    "purpose": "post-review exploratory analysis of extra uncertainty signals",
+    "git": "db57b92"
+  },
+  {
+    "time_utc": "2026-10-09T01:21:35+00:00",
+    "experiment": "post_review_uq:analyze",
+    "purpose": "post-review exploratory analysis of extra uncertainty signals",
+    "git": "db57b92"
+  },
+  {
+    "time_utc": "2026-12-02T17:07:05+00:00",
+    "experiment": "second_review:boot",
+    "purpose": "second-review exploratory: resampling sensitivity of reported intervals",
+    "git": "db57b92"
+  },
+  {
+    "time_utc": "2026-12-02T17:07:23+00:00",
+    "experiment": "second_review:flex:elliptic",
+    "purpose": "second-review exploratory analysis on an already-analysed test era",
+    "git": "db57b92"
+  },
+  {
+    "time_utc": "2026-12-02T17:07:58+00:00",
+    "experiment": "second_review:flex:creditcard",
+    "purpose": "second-review exploratory analysis on an already-analysed test era",
+    "git": "db57b92"
+  },
+  {
+    "time_utc": "2026-12-02T17:16:06+00:00",
+    "experiment": "second_review:flex:bitcoinheist",
+    "purpose": "second-review exploratory analysis on an already-analysed test era",
+    "git": "db57b92"
+  },
+  {
+    "time_utc": "2026-12-02T17:21:50+00:00",
+    "experiment": "second_review:info",
+    "purpose": "second-review exploratory: conditional-information test given score and amount",
+    "git": "db57b92"
+  },
+  {
+    "time_utc": "2026-12-02T17:24:07+00:00",
+    "experiment": "second_review:jointcal",
+    "purpose": "second-review exploratory: joint score x amount calibration",
+    "git": "db57b92"
   }
 ]
