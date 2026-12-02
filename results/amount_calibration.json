@@ -1,0 +1,56 @@
+{
+ "strata": 20,
+ "streams": [
+  {
+   "stream": "bitcoinheist_dev",
+   "seeds": 2,
+   "cost_pi1": 290.96150646225544,
+   "cost_pi2": 109.93754880582006,
+   "band_saving_rel": 0.6221577550153303,
+   "W": 153.5454681078209,
+   "W_over": 2.245724053210186,
+   "W_under": 151.29974405461073,
+   "top_stratum_mean_amount": 312.39445723259905,
+   "top_stratum_rate": 0.036211699164345405,
+   "top_stratum_mean_p": 0.028388889733909475,
+   "top_stratum_share_of_W": 0.7957742811929205,
+   "W_over_rel_pi1": 0.0077182857640363135,
+   "W_rel_pi1": 0.5277174632986696,
+   "bound_over_rel_pi1": 0.009647857205045391
+  },
+  {
+   "stream": "bitcoinheist_test",
+   "seeds": 5,
+   "cost_pi1": 34.72993424541447,
+   "cost_pi2": 43.02631189672082,
+   "band_saving_rel": -0.23888261903063507,
+   "W": 97.76506326677462,
+   "W_over": 89.88727148821954,
+   "W_under": 7.877791778555077,
+   "top_stratum_mean_amount": 316.49133206782307,
+   "top_stratum_rate": 0.0006441223832528181,
+   "top_stratum_mean_p": 0.00485853644856153,
+   "top_stratum_share_of_W": 0.6821462587517191,
+   "W_over_rel_pi1": 2.588178568178191,
+   "W_rel_pi1": 2.8150085910307454,
+   "bound_over_rel_pi1": 3.2352232102227387
+  },
+  {
+   "stream": "creditcard_test",
+   "seeds": 10,
+   "cost_pi1": 115.28847458595496,
+   "cost_pi2": 58.8478406810407,
+   "band_saving_rel": 0.4895600718772122,
+   "W": 33.19041945234562,
+   "W_over": 9.163722785129456,
+   "W_under": 24.026696667216175,
+   "top_stratum_mean_amount": 819.5240365662048,
+   "top_stratum_rate": 0.003142408227396086,
+   "top_stratum_mean_p": 0.0025564386763154605,
+   "top_stratum_share_of_W": 0.7206673223663856,
+   "W_over_rel_pi1": 0.07948515944928487,
+   "W_rel_pi1": 0.28789017784774346,
+   "bound_over_rel_pi1": 0.09935644931160609
+  }
+ ]
+}
