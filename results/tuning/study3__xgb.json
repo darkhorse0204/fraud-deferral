@@ -1,0 +1,115 @@
+[
+ {
+  "trial": 0,
+  "hp": {
+   "M": 3
+  },
+  "dev_auprc": 0.7283916124606566,
+  "secs": 20.6
+ },
+ {
+  "trial": 1,
+  "hp": {
+   "eta": 0.29619591176305643,
+   "max_depth": 8,
+   "rounds": 200,
+   "subsample": 1.0,
+   "colsample": 1.0,
+   "min_child_weight": 5,
+   "pos_weight_pow": 1.0,
+   "M": 3
+  },
+  "dev_auprc": 0.7176549095252298,
+  "secs": 9.8
+ },
+ {
+  "trial": 2,
+  "hp": {
+   "eta": 0.28374633773707475,
+   "max_depth": 4,
+   "rounds": 100,
+   "subsample": 0.8,
+   "colsample": 0.5,
+   "min_child_weight": 1,
+   "pos_weight_pow": 1.0,
+   "M": 3
+  },
+  "dev_auprc": 0.7444113090185662,
+  "secs": 6.9
+ },
+ {
+  "trial": 3,
+  "hp": {
+   "eta": 0.14222987216646904,
+   "max_depth": 6,
+   "rounds": 100,
+   "subsample": 0.6,
+   "colsample": 0.8,
+   "min_child_weight": 1,
+   "pos_weight_pow": 0.0,
+   "M": 3
+  },
+  "dev_auprc": 0.7544866479335555,
+  "secs": 7.1
+ },
+ {
+  "trial": 4,
+  "hp": {
+   "eta": 0.044063846469783674,
+   "max_depth": 4,
+   "rounds": 100,
+   "subsample": 0.8,
+   "colsample": 1.0,
+   "min_child_weight": 5,
+   "pos_weight_pow": 0.5,
+   "M": 3
+  },
+  "dev_auprc": 0.7038501830208712,
+  "secs": 6.2
+ },
+ {
+  "trial": 5,
+  "hp": {
+   "eta": 0.034694860794034034,
+   "max_depth": 8,
+   "rounds": 200,
+   "subsample": 0.8,
+   "colsample": 0.5,
+   "min_child_weight": 1,
+   "pos_weight_pow": 0.0,
+   "M": 3
+  },
+  "dev_auprc": 0.7543767446621812,
+  "secs": 15.1
+ },
+ {
+  "trial": 6,
+  "hp": {
+   "eta": 0.04836749947656755,
+   "max_depth": 3,
+   "rounds": 200,
+   "subsample": 0.6,
+   "colsample": 0.8,
+   "min_child_weight": 5,
+   "pos_weight_pow": 1.0,
+   "M": 3
+  },
+  "dev_auprc": 0.7215765497099123,
+  "secs": 13.6
+ },
+ {
+  "trial": 7,
+  "hp": {
+   "eta": 0.038632624277265555,
+   "max_depth": 4,
+   "rounds": 200,
+   "subsample": 0.6,
+   "colsample": 0.5,
+   "min_child_weight": 1,
+   "pos_weight_pow": 0.5,
+   "M": 3
+  },
+  "dev_auprc": 0.7478639159910931,
+  "secs": 13.4
+ }
+]

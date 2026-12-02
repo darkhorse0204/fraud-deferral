@@ -30,6 +30,15 @@ Raw and processed data are **not committed**. `MANIFEST.json` (SHA-256 per file)
 - The six published features are near chance forward in time (dev AUPRC 0.038, base rate 0.029). The Study 2 scorer adds one matured-blacklist flag (dev AUPRC 0.351); see `src/data/bitcoinheist.py`.
 - 2018 has 3 positives and is excluded from the test era.
 
+## Credit Card Fraud Detection, Worldline / ULB Machine Learning Group (Study 3)
+- Source: Kaggle `mlg-ulb/creditcardfraud` (`creditcard.csv`, extracted to `data/raw/creditcard/`). Dal Pozzolo et al., IEEE SSCI 2015, pp. 159-166.
+- Licence: **Database Contents License (DbCL) 1.0** (Kaggle record).
+- 284,807 card transactions by European cardholders over two days in September 2013; 492 frauds (0.172%). Real amounts (EUR) and real timestamps (seconds since the first transaction).
+- Features `V1..V28` are anonymised principal components; there is no card, merchant or customer identifier, so entity-level shift cannot be studied.
+- Two days only: periods are hours, day 1 is the dev era and day 2 the test era. There is no regime break; label latency is simulated.
+- `Time` is the clock and is never a feature. `src/data/creditcard.py` checks the file's SHA-256 and, with `dev_only=True`, drops every day-2 row before anything is computed.
+- This dataset was listed under "Not used" before Study 3 (no entity ids, two days). It was adopted after peer review asked for an independently sourced stream with real amounts; those two limits stand and are stated in the paper.
+
 ## Not used
-- Kaggle ULB credit-card (no entity ids, 2 days) and PaySim (simulator rules).
+- PaySim (simulator rules).
 - IEEE-CIS: competition data need a Kaggle competition token and acceptance of the competition rules, whose terms for research use were not verified.

@@ -1,0 +1,27 @@
+{
+ "locked_utc": "2026-10-09T00:27:10+00:00",
+ "raw_sha256": "76274b691b16a6c49d3f159c883398e03ccd6d1ee12d9d8ee38f4b4b98551a89",
+ "files": {
+  "configs/study3/models/lr.yaml": "e5526bcc8f634a9512538c517ab8b6520686590127ad93c08fb7963236292a29",
+  "configs/study3/models/mlp.yaml": "85cc822fd05c84de1cafd4c66c0b965e45a96f49da2e927dc0d444d27884c3ab",
+  "configs/study3/models/rf.yaml": "917ac980426d8178e6d34fb9e7830ea1c3f2fe1d8a78f4968f17c63a70f19016",
+  "configs/study3/models/xgb.yaml": "3bfef9c7ee479eb5392db4aa14917852a80ad2993fc89012fca128df3671636f",
+  "configs/study3/preregistration_study3.yaml": "68c8fdcabc649d9a1dd92fb292f5c63554bb5573cdb2b93c71b1cf49b003d4ef",
+  "configs/study3/split.json": "a04c6174ca19c667cd0b022c9e3dd52369084850c1dcbb21c7697c367b252b20",
+  "src/policies/amount_policies.py": "2b96cce2c44f4a1dd87be5b4f807e3ce6aaf9c5ade6bd8574c4b8be594d8e41d",
+  "src/policies/policies.py": "6ed2b8282f3bc2ff477fedd2621c4cbea65a6d2cc3bb7ddddaf34f5373786f07",
+  "src/policies/cond_policies.py": "50a51c7b3070d444eea44045973dee09bfe90d348c1b8b75aa84c9f9807deb19",
+  "src/calibration/recal.py": "271d8bd3fe58364c586f1156e06920cb9fbfc0af549f15b9a404a311daa8ab32",
+  "src/data/maturity.py": "de04274a2b7d4c21a931dfcf94195ff76de88def5205b9690d1c11f7e4d87b24",
+  "src/data/creditcard.py": "d422bf0ed6cfa5cf71fd4fd92c8887ec3fb67118e6bc9884b466a668d1fea1b3",
+  "src/training/walkforward.py": "b6b1c2abda6a44be50629d0c055723d1f3d5a883fc6c543912e4354910159df1",
+  "src/training/wf_extra.py": "a3ea80ae0ca0a820ecb41a97b6d8706950c99d8a7d625c8295fcb11c8f57c459",
+  "src/models/tabular.py": "053c34b32e1d00fd6d935e6723a7acca1e7c9a329b464051ae1431aaf4ab0191",
+  "src/models/nn.py": "f28905962078dc47afec6286f1129fa7378d9284d7bd2e82714b6fbaca942d78",
+  "src/models/uq_extra.py": "551f33da60fd9f84a7c4452ad23c1b4461dd201056daa5bd1016c1278d6d8727",
+  "src/evaluation/condtest.py": "22e63c8c28636cc11684d2f40fd663cb1c3bb0cd66d809e318d552a2e0eb3123",
+  "src/stats/inference.py": "9b5001cc639c3aca7e6b6456571764fd188c3a07b283c3f9b8c3e4feb95b8b4b",
+  "experiments/study3.py": "832b5d223c842445530f74bc0a808bf6c8c08e7ddafdd5bfb9f513d6cccc5c4d",
+  "configs/policies/policy_hp.yaml": "dfd4b16efc6b6d007d142c0f75da15c9bc8ae66839db9ff0c019bfb6141028e0"
+ }
+}

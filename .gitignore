@@ -10,6 +10,8 @@ results/logs/
 results/*.log
 results/study2_dev/
 results/analysis_study2_dev.json
+results/study3_dev/
+results/analysis_study3_dev.json
 
 __pycache__/
 *.pyc

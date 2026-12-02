@@ -1,0 +1,11 @@
+dev_auprc: 0.7544866479335555
+hp:
+  M: 3
+  colsample: 0.8
+  eta: 0.14222987216646904
+  max_depth: 6
+  min_child_weight: 1
+  pos_weight_pow: 0.0
+  rounds: 100
+  subsample: 0.6
+scorer: xgb

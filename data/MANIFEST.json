@@ -29,6 +29,16 @@
     "license": "CC-BY-NC-SA-4.0 (Kaggle metadata) vs CC BY-NC-ND 4.0 (other sources) -- UNRESOLVED",
     "slug": "sgpjesus/bank-account-fraud-dataset-neurips-2022"
   },
+  "creditcard": {
+    "files": {
+      "creditcard.csv": {
+        "bytes": 150828752,
+        "sha256": "76274b691b16a6c49d3f159c883398e03ccd6d1ee12d9d8ee38f4b4b98551a89"
+      }
+    },
+    "license": "DbCL-1.0",
+    "slug": "mlg-ulb/creditcardfraud"
+  },
   "elliptic": {
     "files": {
       "elliptic_txs_classes.csv": {

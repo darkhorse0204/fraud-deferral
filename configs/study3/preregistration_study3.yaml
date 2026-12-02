@@ -1,0 +1,72 @@
+# STUDY 3 PRE-REGISTRATION. Frozen by `python -m experiments.study3 lock` BEFORE any day-2 (test-era) row is scored.
+# Status: designed AFTER Studies 1 and 2 and after peer feedback on them. The dataset is new to this project and comes
+# from an independent source; its test era (day 2) is untouched. Everything below was fixed using day 1 only
+# (src.data.creditcard.load_dataset(dev_only=True) drops day-2 rows before anything is computed).
+title: "Study 3: real card transactions with real amounts - modern uncertainty estimators, learned deferral, fixed-budget deferral and amount-conditional calibration"
+dataset:
+  name: "Credit Card Fraud Detection (Worldline / ULB Machine Learning Group), Kaggle mlg-ulb/creditcardfraud, DbCL 1.0"
+  sha256: 76274b691b16a6c49d3f159c883398e03ccd6d1ee12d9d8ee38f4b4b98551a89
+  unit: "one card transaction; label = fraud; amount = transaction amount (EUR)"
+  rows: 284807
+  periods: "hours; period = Time // 3600 (0..47)"
+  eras: {dev: [0, 23], test: [24, 47]}        # day 1 / day 2
+  known_properties:
+    - "two days only: the shift between eras is the day-to-day and time-of-day variation of one card portfolio, not a regime break"
+    - "features V1..V28 are anonymised principal components; no card, merchant or customer identifier is available"
+    - "label latency is not recorded; the delay D is simulated, as in Studies 1 and 2"
+features:
+  used: "V1..V28, Amount, log1p(Amount)"
+  never_features: [Time, period]
+protocol:
+  maturity: "label of an event from period s usable at decision period t iff s + D < t"
+  D: 2
+  Wc: 3
+  R: 6
+  seeds: 10
+  test_origins: [24, 30, 36, 42]
+  scorers: [lr, rf, xgb, mlp]
+  tuning: "EQUAL budget of 8 random-search trials per family (trial 0 = default) on day-1 walk-forward AUPRC, origins 12 and 18"
+  dev_auprc: {lr: 0.7346, rf: 0.7675, xgb: 0.7545, mlp: 0.7491}
+  primary_scorer_rule: "ensemble-capable scorer (rf, xgb, mlp) with the highest mean dev AUPRC  ->  rf"
+  auxiliary_models: "MC-dropout MLP (dropout 0.2, 20 passes), evidential network, two-logit energy network and the learned-deferral network reuse the tuned MLP architecture and optimiser; no separate search"
+  decision_layer: "NOT tuned on this dataset: the settings frozen in Study 1 are reused unchanged (isotonic recalibration, window 3, MAD lam/eps)"
+cost_model:
+  approve_fraud: "A_i (the transaction amount, EUR)"
+  block_legitimate: "m * A_i"
+  review: "c_r (EUR)"
+  grid: {c_r: [1.0, 3.0, 10.0], m: [0.05, 0.25, 1.0]}
+  primary: {c_r: 3.0, m: 0.25}
+  grid_rationale: "chosen from the day-1 amount distribution without labels (median 23 EUR, 90th percentile 209 EUR): with m = 0.25 a review band exists for amounts above 5, 15 and 50 EUR"
+policies:
+  pi1: single threshold m / (1 + m) on the recalibrated score
+  pi2: per-event Chow band on the recalibrated score (control)
+  pi3: "pi2 + review where a side signal exceeds a window-estimated cap; signals: ensemble variance of the primary scorer (pi3), deep-ensemble MLP variance, MC-dropout variance, evidential vacuity, free energy, isolation forest, Mahalanobis distance, kNN distance"
+  pi4: MAD (and pi4_nodelta)
+  pi2_cA: "Chow band on the amount-conditional estimate, parametric specification (src/policies/cond_policies.py: logit P = a logit g(p) + b + c q(A), ridge-shrunk to the marginal map)"
+  pi2_sA: "same with isotonic recalibration within five amount strata (the Study 2 post-hoc specification); secondary"
+  pi2_c_<signal>: "Chow band on the estimate conditional on each side signal (same parametric specification); secondary"
+  l2d: "learned deferral: three-output network trained on the per-event action costs of the primary cell with the cost-sensitive surrogate of Mozannar and Sontag (2020)"
+  budget: "fixed-budget deferral: pi1 decides and the k% of each period's events ranked highest on a key are reviewed instead, k in {1%, 5%}; keys = each side signal, the expected value of a review under the calibrated score min(p A, (1-p) m A), and a random key"
+  controls: "random permutation of each signal within each (seed, origin) table; pi7 oracle over MAD's multiplier grid (bound only)"
+dev_diagnostics_used_for_predictions:   # day 1, periods 12-23, 3 seeds (results/analysis_study3_dev.json)
+  band_vs_single_threshold: "gain 29.0 [-3.1, 60.9] EUR per 1,000 (40%)"
+  amount_conditional_information: "trend z = -0.76, median p = 0.57: none detected"
+  cap_adopted: "never (gain exactly 0 for all eight signals)"
+  mad_vs_band: "gain 2.35 [1.17, 3.78], identical with and without the cap"
+hypotheses:
+  S3-H1: "The Chow band (pi2) has lower cost than the single threshold (pi1): 95% moving-block-bootstrap CI (block 2, B = 5000) of the gain over the 24 test periods excludes 0. Prediction: supported in direction; the dev interval touches zero, so significance is uncertain."
+  S3-H2: "Ensemble variance adds nothing: pi3 is equivalent to pi2 within +-2% of pi2's cost (TOST over periods). Prediction: equivalent."
+  S3-H3: "MAD (pi4) vs pi2, two-sided. Prediction from the dev era and Study 2: gain > 0, none of it from the cap (pi4 vs pi4_nodelta equivalent)."
+  S3-H4: "Prospective test of the conditional-calibration principle. On day 1 the amount carries no label information beyond the calibrated score, so the principle predicts NO gain: pi2_cA is equivalent to pi2 within +-2% (TOST). A gain whose CI excludes 0 and exceeds 2% would contradict the prediction."
+  S3-H5: "Learned deferral (l2d) vs pi2, two-sided. Prediction: l2d is more expensive."
+  S3-H6: "Seven further signals as caps (MLP-ensemble variance, MC-dropout variance, evidential vacuity, free energy, isolation forest, Mahalanobis, kNN) vs pi2, two-sided. Prediction: no gain for any."
+  S3-H7: "Fixed-budget deferral at 5%: ranking by ensemble variance vs ranking by the expected value of a review, two-sided. Prediction: the uncertainty-free ranking is cheaper. Reported for all eight signals and for 1%, with the share of fraud (count and amount) missed, so that a recall gain and a cost gain can be told apart."
+confirmatory_family_for_holm: [S3-H1, S3-H3, S3-H4-gain, S3-H5, S3-H6-mlp, S3-H6-mcd, S3-H6-evi, S3-H6-energy, S3-H6-if, S3-H6-maha, S3-H6-knn, S3-H7-ens-5pct]
+secondary_pre_specified:
+  - "the 3 x 3 cost grid for pi2 vs pi1, pi3, pi4, pi2_cA, pi2_sA and the variance-conditional band"
+  - "all four scorers and the three auxiliary models with their own scores, primary cell"
+  - "conditional-information test (src/evaluation/condtest.py) of every signal and of the amount, per seed"
+  - "calibration of the recalibrated score by amount stratum"
+statistics: {unit: period, block_length: 2, resamples: 5000, ci: 0.95, per_period_aggregation: "mean over seeds, then resample periods", multiplicity: holm, equivalence_margin: 0.02}
+power_note: "24 test periods and about 200 frauds: intervals will be wide. A non-significant result is reported as inconclusive, not as evidence of no effect, unless the equivalence test passes."
+code_frozen: "the lock records SHA-256 of the policy, conditional-policy, recalibration, maturity, walk-forward, model, uncertainty-model, conditional-test, inference and study-3 runner source files, and of the raw data file"
